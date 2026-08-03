@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem('vida_plena_theme')||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme='light';}</script>
+  <script>window.onRecaptchaLoaded=()=>window.dispatchEvent(new Event('vida-plena-recaptcha-ready'));</script>
+  <title>Iniciar sesión | Vida Plena</title>
+  <link rel="icon" type="image/x-icon" href="img/logo/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/login.css?v=16.0.0">
+    <link rel="stylesheet" href="css/accessibility.css?v=16.2.0">
+</head>
+<body>
+  <button class="login-theme-toggle" id="loginThemeToggle" type="button" aria-label="Activar modo oscuro" title="Cambiar tema"><i class="fa-solid fa-moon"></i></button>
+  <main class="login-page">
+    <section class="login-visual">
+      <img src="img/instalaciones/recepcion.jpg" alt="Recepción moderna de Vida Plena">
+      <div class="login-visual-shade"></div>
+      <a href="index.html" class="login-home"><i class="fa-solid fa-arrow-left"></i> Volver a la página principal</a>
+      <div class="login-story">
+        <span>Panel administrativo</span>
+        <h1>Control completo de la operación médica en un solo lugar.</h1>
+        <p>Administra citas, pacientes, médicos, especialidades, calendario, notificaciones y reportes protegidos.</p>
+        <div class="login-benefits">
+          <span><i class="fa-solid fa-shield-halved"></i> Acceso protegido</span>
+          <span><i class="fa-solid fa-database"></i> Datos en PostgreSQL</span>
+          <span><i class="fa-solid fa-chart-line"></i> Información en tiempo real</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-box">
+        <a href="index.html" class="login-brand"><img src="img/logo/logo-icon.svg" alt="Vida Plena"><div><strong>Vida Plena</strong><span>Administración</span></div></a>
+        <div class="login-heading"><span>Bienvenido nuevamente</span><h2>Inicia sesión en el panel</h2><p>Utiliza las credenciales autorizadas del centro médico.</p></div>
+        <form id="loginForm" novalidate>
+          <label for="loginEmail">Correo electrónico</label>
+          <div class="login-input"><i class="fa-regular fa-envelope"></i><input id="loginEmail" type="email" autocomplete="username" placeholder="tuusuario@vidaplena.do" required></div>
+          <label for="loginPassword">Contraseña</label>
+          <div class="login-input"><i class="fa-solid fa-lock"></i><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Tu contraseña" required><button type="button" id="togglePassword" aria-label="Mostrar contraseña" aria-pressed="false"><i class="fa-regular fa-eye"></i></button></div>
+          <div class="login-options"><label class="remember"><input id="rememberSession" type="checkbox" checked><span>Recordar sesión</span></label><span class="secure-label"><i class="fa-solid fa-lock"></i> Conexión segura</span></div>
+          <div class="recaptcha-shell" id="recaptchaShell">
+            <div id="recaptchaContainer" aria-label="Verificación de seguridad reCAPTCHA"></div>
+            <p id="recaptchaStatus" class="recaptcha-status" aria-live="polite">Cargando verificación de seguridad…</p>
+          </div>
+          <div id="loginMessage" class="login-message" role="alert"></div>
+          <button id="loginButton" class="login-submit" type="submit"><span>Iniciar sesión</span><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="login-footer">Centro Médico Vida Plena · Sistema administrativo</p>
+      </div>
+    </section>
+  </main>
+  <script src="js/login.js?v=16.0.0"></script>
+  <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoaded&render=explicit" async defer></script>
+  <script src="js/accessibility.js?v=16.2.0"></script>
+</body>
+</html>

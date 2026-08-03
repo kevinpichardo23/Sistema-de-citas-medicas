@@ -1,0 +1,29 @@
+{
+  "name": "sistema-citas-medicas-vida-plena",
+  "version": "16.2.0",
+  "description": "Sistema público y panel administrativo seguro para gestionar el Centro Médico Vida Plena",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:init": "psql -d clinica_vida_plena -f database/schema.sql",
+    "check": "node --check server.js && node --check db.js && node --check ../frontend/js/admin.js && node --check ../frontend/js/login.js && node --check ../frontend/js/public-booking.js && node --check ../frontend/js/form.js && node --check ../frontend/js/script.js && node --check ../frontend/js/gallery.js && node --check ../frontend/js/accessibility.js",
+    "verify": "npm run check && node scripts/verify-project.js",
+    "backup": "powershell -ExecutionPolicy Bypass -File scripts/backup.ps1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.1",
+    "helmet": "^8.0.0",
+    "pdfkit": "^0.15.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

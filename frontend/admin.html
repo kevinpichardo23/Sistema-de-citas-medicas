@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const t=localStorage.getItem('vida_plena_theme')||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');document.documentElement.dataset.theme=t;}catch(_){document.documentElement.dataset.theme='light';}</script>
+  <title>Panel administrativo | Vida Plena</title>
+  <link rel="icon" type="image/x-icon" href="img/logo/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css?v=14.0.0">
+    <link rel="stylesheet" href="css/accessibility.css?v=16.2.0">
+</head>
+<body>
+  <div class="admin-loader" id="adminLoader"><div class="loader-brand"><img src="img/logo/logo-icon-light.svg" alt=""><span></span></div><p>Preparando el panel administrativo...</p></div>
+  <div class="admin-app" id="adminApp">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a class="sidebar-brand" href="admin.html"><img src="img/logo/logo-icon-light.svg" alt="Vida Plena"><div><strong>Vida Plena</strong><span>Panel administrativo</span></div></a>
+      <button class="sidebar-collapse-toggle" id="sidebarCollapseToggle" type="button" aria-label="Reducir menú lateral" title="Reducir menú lateral" aria-expanded="true"><i class="fa-solid fa-angles-left"></i></button>
+      <nav class="sidebar-nav" aria-label="Menú administrativo">
+        <span class="sidebar-label">Vista general</span>
+        <button class="side-link active" data-view="dashboard"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></button>
+        <button class="side-link" data-view="citas"><i class="fa-regular fa-calendar-check"></i><span>Citas</span><b id="sideRequestedCount">0</b></button>
+        <button class="side-link" data-view="calendario"><i class="fa-regular fa-calendar-days"></i><span>Calendario</span></button>
+        <span class="sidebar-label">Administración</span>
+        <button class="side-link" data-view="pacientes"><i class="fa-solid fa-user-group"></i><span>Pacientes</span></button>
+        <button class="side-link" data-view="medicos"><i class="fa-solid fa-user-doctor"></i><span>Médicos</span></button>
+        <button class="side-link" data-view="especialidades"><i class="fa-solid fa-stethoscope"></i><span>Especialidades</span></button>
+        <button class="side-link" data-view="reportes"><i class="fa-solid fa-chart-pie"></i><span>Reportes</span></button>
+        <span class="sidebar-label">Sistema</span>
+        <button class="side-link" data-view="notificaciones"><i class="fa-regular fa-bell"></i><span>Notificaciones</span><b id="sideNotifCount">0</b></button>
+        <button class="side-link" data-view="usuarios" data-admin-only><i class="fa-solid fa-users-gear"></i><span>Usuarios</span></button>
+        <button class="side-link" data-view="configuracion" data-admin-only><i class="fa-solid fa-sliders"></i><span>Configuración</span></button>
+        <button class="side-link" data-view="perfil"><i class="fa-regular fa-id-card"></i><span>Mi perfil</span></button>
+      </nav>
+      <a class="sidebar-home-link" href="index.html" title="Volver a la página principal">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Ir a la página principal</span>
+      </a>
+      <div class="sidebar-user">
+        <span class="user-avatar-icon user-avatar-small" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+        <div><strong id="sideUserName">Administrador</strong><span id="sideUserRole">Vida Plena</span></div>
+        <button id="sidebarLogout" type="button" title="Cerrar sesión" aria-label="Cerrar sesión"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+          <div><p id="viewEyebrow">Resumen general</p><h1 id="viewTitle">Panel de control</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" type="search" aria-label="Buscar en todo el panel" placeholder="Buscar citas, pacientes o médicos..." autocomplete="off">
+            <kbd>Ctrl K</kbd>
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <button class="icon-action mobile-search-action" id="mobileSearchToggle" type="button" aria-label="Abrir buscador" aria-expanded="false"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <button class="icon-action theme-toggle" id="themeToggle" type="button" aria-label="Activar modo oscuro" title="Cambiar tema"><i class="fa-solid fa-moon"></i></button>
+          <div class="topbar-popup-wrap">
+            <button class="icon-action" id="notificationToggle" type="button" aria-label="Notificaciones" aria-expanded="false"><i class="fa-regular fa-bell"></i><span id="notificationBadge">0</span></button>
+            <div class="notification-popup" id="notificationPopup">
+              <div class="popup-header"><div><strong>Notificaciones</strong><span id="popupUnreadText">Sin pendientes</span></div><button id="markAllRead" type="button">Marcar leídas</button></div>
+              <div class="popup-list" id="popupNotificationList"></div>
+              <button class="popup-footer" type="button" data-go-view="notificaciones">Ver todas las notificaciones</button>
+            </div>
+          </div>
+          <a href="index.html" class="icon-action home-action" title="Volver a la página principal"><i class="fa-solid fa-house"></i></a>
+          <button class="top-profile" id="profileShortcut" type="button" aria-label="Abrir mi perfil">
+            <span class="user-avatar-icon user-avatar-top" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+            <div><strong id="topUserName">Administrador</strong><span id="topUserRole">Administrador</span></div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- DASHBOARD -->
+        <section class="admin-view active" data-view-panel="dashboard">
+          <div class="welcome-strip">
+            <div><span id="welcomeDate">Hoy</span><h2>Hola, <strong id="welcomeName">Administrador</strong> 👋</h2><p>Aquí tienes el resumen actualizado del Centro Médico Vida Plena.</p></div>
+            <button class="primary-action" data-new="cita"><i class="fa-solid fa-plus"></i> Nueva cita</button>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card metric-blue"><div><span>Citas de hoy</span><strong id="metricToday">0</strong><small>Agenda del día</small></div><div class="metric-icon"><i class="fa-regular fa-calendar-check"></i></div></article>
+            <article class="metric-card metric-purple"><div><span>Citas esta semana</span><strong id="metricWeek">0</strong><small>Próximos 7 días</small></div><div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div></article>
+            <article class="metric-card metric-cyan"><div><span>Pacientes registrados</span><strong id="metricPatients">0</strong><small>Expedientes activos</small></div><div class="metric-icon"><i class="fa-solid fa-user-group"></i></div></article>
+            <article class="metric-card metric-green"><div><span>Citas atendidas</span><strong id="metricAttended">0</strong><small>Historial completado</small></div><div class="metric-icon"><i class="fa-regular fa-circle-check"></i></div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel-card appointments-panel">
+              <div class="panel-heading"><div><span>Agenda inmediata</span><h3>Próximas citas</h3></div><button data-go-view="citas">Ver todas <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="table-scroll"><table class="admin-table"><thead><tr><th>Paciente</th><th>Médico</th><th>Especialidad</th><th>Fecha y hora</th><th>Estado</th></tr></thead><tbody id="dashboardAppointments"></tbody></table></div>
+            </article>
+            <aside class="dashboard-side">
+              <article class="panel-card status-panel"><div class="panel-heading compact"><div><span>Distribución</span><h3>Citas por estado</h3></div></div><div class="donut-wrap"><div class="donut" id="statusDonut"><span><strong id="donutTotal">0</strong>Total</span></div><div class="donut-legend" id="statusLegend"></div></div></article>
+              <article class="panel-card quick-panel"><div class="panel-heading compact"><div><span>Acciones frecuentes</span><h3>Accesos rápidos</h3></div></div><div class="quick-grid"><button data-new="paciente"><i class="fa-solid fa-user-plus"></i><span>Nuevo paciente</span></button><button data-new="medico" data-admin-only><i class="fa-solid fa-user-doctor"></i><span>Nuevo médico</span></button><button data-go-view="calendario"><i class="fa-regular fa-calendar-days"></i><span>Calendario</span></button><button data-go-view="reportes"><i class="fa-solid fa-file-export"></i><span>Generar reporte</span></button></div></article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CITAS -->
+        <section class="admin-view" data-view-panel="citas">
+          <div class="section-toolbar">
+            <div><span>Administración de agenda</span><h2>Gestión de citas médicas</h2><p>Confirma solicitudes web, registra consultas y actualiza el estado de cada atención.</p></div>
+            <button class="primary-action" data-new="cita"><i class="fa-solid fa-plus"></i> Registrar cita</button>
+          </div>
+          <div class="filter-card">
+            <div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="appointmentSearch" type="search" aria-label="Buscar citas" placeholder="Buscar por código, paciente, médico o teléfono"></div>
+            <select id="appointmentStatus" aria-label="Filtrar citas por estado" title="Filtrar citas por estado"><option value="">Todos los estados</option><option>Solicitada</option><option>Programada</option><option>Confirmada</option><option>Atendida</option><option>Cancelada</option></select>
+            <input id="appointmentFrom" type="date" title="Desde" aria-label="Filtrar citas desde la fecha">
+            <input id="appointmentTo" type="date" title="Hasta" aria-label="Filtrar citas hasta la fecha">
+            <select id="appointmentArchive" title="Estado de archivo" aria-label="Filtrar por estado de archivo"><option value="">Citas activas</option><option value="true">Archivadas</option><option value="all">Todas</option></select>
+            <button class="secondary-action" id="refreshAppointments" type="button"><i class="fa-solid fa-rotate"></i> Actualizar</button>
+          </div>
+          <article class="panel-card data-panel"><div class="table-scroll"><table class="admin-table wide"><thead><tr><th>Código</th><th>Paciente</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Origen</th><th>Acciones</th></tr></thead><tbody id="appointmentsTable"></tbody></table></div><div class="table-summary"><span id="appointmentsCount">0 registros</span><div class="pagination" id="appointmentsPagination"></div><span>Datos sincronizados con PostgreSQL</span></div></article>
+        </section>
+
+        <!-- PACIENTES -->
+        <section class="admin-view" data-view-panel="pacientes">
+          <div class="section-toolbar"><div><span>Expedientes</span><h2>Pacientes</h2><p>Consulta y administra la información básica de las personas atendidas.</p></div><button class="primary-action" data-new="paciente"><i class="fa-solid fa-user-plus"></i> Nuevo paciente</button></div>
+          <div class="filter-card simple"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="patientSearch" type="search" aria-label="Buscar pacientes" placeholder="Buscar paciente, documento, teléfono o correo"></div><button class="secondary-action" id="refreshPatients" type="button"><i class="fa-solid fa-rotate"></i> Actualizar</button></div>
+          <article class="panel-card data-panel"><div class="table-scroll"><table class="admin-table wide"><thead><tr><th>Paciente</th><th>Documento</th><th>Contacto</th><th>Fecha de nacimiento</th><th>Seguro</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="patientsTable"></tbody></table></div><div class="table-summary"><span id="patientsCount">0 pacientes</span><div class="pagination" id="patientsPagination"></div><span>Expedientes administrativos</span></div></article>
+        </section>
+
+        <!-- MEDICOS -->
+        <section class="admin-view" data-view-panel="medicos">
+          <div class="section-toolbar"><div><span>Equipo clínico</span><h2>Médicos</h2><p>Administra especialistas, datos profesionales, disponibilidad y estado.</p></div><button class="primary-action" data-new="medico" data-admin-only><i class="fa-solid fa-user-doctor"></i> Nuevo médico</button></div>
+          <div class="filter-card simple"><div class="filter-search"><i class="fa-solid fa-magnifying-glass"></i><input id="doctorSearch" type="search" aria-label="Buscar médicos" placeholder="Buscar por nombre, código, especialidad o correo"></div><button class="secondary-action" id="refreshDoctors" type="button"><i class="fa-solid fa-rotate"></i> Actualizar</button></div>
+          <div class="doctor-grid" id="doctorsGrid"></div><div class="pagination pagination-centered" id="doctorsPagination"></div>
+        </section>
+
+        <!-- ESPECIALIDADES -->
+        <section class="admin-view" data-view-panel="especialidades">
+          <div class="section-toolbar"><div><span>Catálogo clínico</span><h2>Especialidades</h2><p>Define servicios especializados, precios y duración estimada de las consultas.</p></div><button class="primary-action" data-new="especialidad" data-admin-only><i class="fa-solid fa-plus"></i> Nueva especialidad</button></div>
+          <div class="specialty-admin-grid" id="specialtiesGrid"></div>
+        </section>
+
+        <!-- REPORTES -->
+        <section class="admin-view" data-view-panel="reportes">
+          <div class="section-toolbar"><div><span>Análisis administrativo</span><h2>Reportes</h2><p>Convierte los datos clínicos en indicadores útiles para planificar personal, horarios y capacidad.</p></div></div>
+          <div class="report-type-tabs" role="tablist" aria-label="Tipo de reporte">
+            <button class="active" type="button" role="tab" aria-selected="true" data-report-type="citas"><i class="fa-regular fa-calendar-check"></i><span><strong>Citas</strong><small>Detalle operativo</small></span></button>
+            <button type="button" role="tab" aria-selected="false" data-report-type="medicos"><i class="fa-solid fa-user-doctor"></i><span><strong>Médicos</strong><small>Carga y rendimiento</small></span></button>
+            <button type="button" role="tab" aria-selected="false" data-report-type="especialidades"><i class="fa-solid fa-stethoscope"></i><span><strong>Especialidades</strong><small>Demanda y capacidad</small></span></button>
+          </div>
+          <div class="report-hero">
+            <div><span id="reportHeroKicker">Reporte de citas médicas</span><h3 id="reportHeroTitle">Información preparada para análisis y entrega</h3><p id="reportHeroText">Consulta cada cita con paciente, médico, especialidad, fecha y estado.</p></div>
+            <img src="img/servicios/servicio-resultados.jpg" alt="Reportes médicos digitales">
+          </div>
+          <div class="report-filter-card" aria-label="Filtros del reporte">
+            <div class="report-filter-fields">
+              <div><label for="reportFrom">Desde</label><input id="reportFrom" type="date"></div>
+              <div><label for="reportTo">Hasta</label><input id="reportTo" type="date"></div>
+              <div id="reportStatusWrap"><label for="reportStatus">Estado</label><select id="reportStatus"><option value="">Todos</option><option>Solicitada</option><option>Programada</option><option>Confirmada</option><option>Atendida</option><option>Cancelada</option></select><small id="reportStatusHelp">Disponible para el reporte detallado de citas.</small></div>
+            </div>
+            <div class="report-filter-actions">
+              <button class="secondary-action" id="previewReport" type="button"><i class="fa-solid fa-chart-column"></i><span>Generar vista previa</span></button>
+              <button class="report-button pdf" id="downloadPdf" type="button"><i class="fa-solid fa-file-pdf"></i><span>Descargar PDF</span></button>
+              <button class="report-button excel" id="downloadExcel" type="button"><i class="fa-solid fa-file-excel"></i><span>Descargar Excel</span></button>
+            </div>
+          </div>
+          <div class="report-metrics">
+            <article><span id="reportMetricLabel1">Total de citas</span><strong id="reportMetricValue1">0</strong></article>
+            <article><span id="reportMetricLabel2">Confirmadas</span><strong id="reportMetricValue2">0</strong></article>
+            <article><span id="reportMetricLabel3">Atendidas</span><strong id="reportMetricValue3">0</strong></article>
+            <article><span id="reportMetricLabel4">Canceladas</span><strong id="reportMetricValue4">0</strong></article>
+          </div>
+          <article class="report-insights panel-card" aria-live="polite"><div class="panel-heading compact"><div><span>Lectura ejecutiva</span><h3>Hallazgos principales</h3></div></div><div class="report-insight-grid" id="reportInsights"><p><i class="fa-solid fa-circle-info"></i> Genera una vista previa para analizar los resultados.</p></div></article>
+          <article class="panel-card data-panel report-preview-panel"><div class="table-scroll"><table class="admin-table wide"><thead id="reportPreviewHead"><tr><th>Código</th><th>Paciente</th><th>Especialidad</th><th>Médico</th><th>Fecha</th><th>Estado</th></tr></thead><tbody id="reportPreviewTable"></tbody></table></div><div class="table-summary"><span id="reportPreviewCount">0 registros</span><span id="reportRangeText">Rango completo</span></div></article>
+        </section>
+
+        <!-- CALENDARIO -->
+        <section class="admin-view" data-view-panel="calendario">
+          <div class="section-toolbar"><div><span>Planificación mensual</span><h2>Calendario de citas</h2><p>Visualiza la carga diaria y abre rápidamente las citas programadas.</p></div><button class="primary-action" data-new="cita"><i class="fa-solid fa-plus"></i> Nueva cita</button></div>
+          <article class="calendar-card">
+            <div class="calendar-toolbar"><button id="calendarPrev" type="button" aria-label="Mes anterior" title="Mes anterior"><i class="fa-solid fa-chevron-left"></i></button><div><span>Calendario</span><h3 id="calendarTitle">Mes</h3></div><button id="calendarToday" type="button">Hoy</button><button id="calendarNext" type="button" aria-label="Mes siguiente" title="Mes siguiente"><i class="fa-solid fa-chevron-right"></i></button></div>
+            <div class="calendar-week"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </article>
+        </section>
+
+        <!-- NOTIFICACIONES -->
+        <section class="admin-view" data-view-panel="notificaciones">
+          <div class="section-toolbar"><div><span>Centro de avisos</span><h2>Notificaciones</h2><p>Revisa solicitudes web, cambios y recordatorios del sistema.</p></div><button class="secondary-action" id="markAllReadPage" type="button"><i class="fa-regular fa-circle-check"></i> Marcar todas como leídas</button></div>
+          <div class="notification-page-list" id="notificationPageList" aria-live="polite"></div>
+          <article class="panel-card contact-messages-panel">
+            <div class="panel-heading"><div><span>Formulario público</span><h3>Mensajes de contacto</h3></div><button class="secondary-action" id="refreshContactMessages" type="button"><i class="fa-solid fa-rotate"></i> Actualizar</button></div>
+            <div class="contact-message-list" id="contactMessageList" aria-live="polite"><div class="empty-state">Cargando mensajes...</div></div>
+          </article>
+        </section>
+
+        <!-- USUARIOS Y AUDITORÍA -->
+        <section class="admin-view" data-view-panel="usuarios" data-admin-only>
+          <div class="section-toolbar"><div><span>Seguridad del sistema</span><h2>Usuarios y actividad</h2><p>Administra cuentas autorizadas, roles y revisa las acciones recientes.</p></div><button class="primary-action" data-new="usuario"><i class="fa-solid fa-user-plus"></i> Nuevo usuario</button></div>
+          <article class="panel-card data-panel"><div class="table-scroll"><table class="admin-table wide"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Cargo</th><th>Sesiones</th><th>Último acceso</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="usersTable"></tbody></table></div><div class="table-summary"><span id="usersCount">0 usuarios</span><span>Acceso protegido por roles</span></div></article>
+          <article class="panel-card audit-panel"><div class="panel-heading"><div><span>Trazabilidad</span><h3>Actividad reciente</h3></div><button class="secondary-action" id="refreshAudit" type="button"><i class="fa-solid fa-rotate"></i> Actualizar</button></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Referencia</th></tr></thead><tbody id="auditTable"></tbody></table></div></article>
+        </section>
+
+        <!-- CONFIGURACION -->
+        <section class="admin-view" data-view-panel="configuracion" data-admin-only>
+          <div class="section-toolbar"><div><span>Preferencias del centro</span><h2>Configuración</h2><p>Actualiza la información general utilizada por el sistema.</p></div></div>
+          <form class="settings-layout" id="settingsForm">
+            <article class="settings-card"><div class="settings-heading"><i class="fa-solid fa-hospital"></i><div><h3>Información institucional</h3><p>Datos principales del centro médico.</p></div></div><div class="settings-grid"><label>Nombre del centro<input name="nombre_centro" required></label><label>Teléfono<input name="telefono" required></label><label>Correo electrónico<input name="correo" type="email" required></label><label class="full">Dirección<textarea name="direccion" rows="3"></textarea></label><label class="full">Descripción del horario<input name="horario"></label><label>Hora de apertura<input name="hora_apertura" type="time" required></label><label>Hora de cierre<input name="hora_cierre" type="time" required></label></div></article>
+            <article class="settings-card"><div class="settings-heading"><i class="fa-solid fa-shield-halved"></i><div><h3>Seguridad y avisos</h3><p>Comportamiento de acceso y notificaciones.</p></div></div><div class="settings-grid"><label>Duración de la sesión<select name="duracion_sesion_horas"><option value="4">4 horas</option><option value="8">8 horas</option><option value="12">12 horas</option><option value="24">24 horas</option></select></label><label class="setting-switch"><span><strong>Notificar citas de la web</strong><small>Crear una alerta al recibir una solicitud pública.</small></span><input name="notificar_citas_web" type="checkbox"><i></i></label></div></article>
+            <button class="primary-action settings-save" type="submit"><i class="fa-solid fa-floppy-disk"></i> Guardar configuración</button>
+          </form>
+        </section>
+
+        <!-- PERFIL -->
+        <section class="admin-view" data-view-panel="perfil">
+          <div class="profile-cover"><img src="img/galeria/galeria-equipo.jpg" alt="Equipo Vida Plena"><div class="profile-cover-shade"></div></div>
+          <div class="profile-layout">
+            <div class="profile-side-column">
+              <aside class="profile-card"><div class="profile-avatar-icon" aria-hidden="true"><i class="fa-solid fa-user"></i></div><h2 id="profileName">Administrador</h2><span id="profileRole">Administrador</span><p id="profileEmail">admin@vidaplena.do</p><div class="profile-status"><i></i> Cuenta activa</div><button class="secondary-action" id="profileLogout" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button></aside>
+              <article class="settings-card sessions-card profile-sessions-card"><div class="settings-heading"><i class="fa-solid fa-shield-halved"></i><div><h3>Sesiones activas</h3><p>Revisa los dispositivos conectados y cierra accesos que no reconozcas.</p></div></div><div class="session-list" id="sessionList"></div><button class="secondary-action" id="closeOtherSessions" type="button"><i class="fa-solid fa-right-from-bracket"></i> Cerrar otras sesiones</button></article>
+            </div>
+            <div class="profile-forms">
+              <form class="settings-card profile-form-card" id="profileForm"><div class="settings-heading"><i class="fa-regular fa-id-card"></i><div><h3>Información personal</h3><p>Datos visibles dentro del panel.</p></div></div><div class="settings-grid"><label>Nombres<input name="nombres" required></label><label>Apellidos<input name="apellidos" required></label><label>Teléfono<input name="telefono"></label><label>Cargo<input name="cargo"></label><label class="full">Correo electrónico<input name="email" disabled></label></div><button class="primary-action profile-submit" type="submit"><i class="fa-solid fa-floppy-disk"></i> Actualizar perfil</button></form>
+              <form class="settings-card profile-form-card" id="passwordForm"><div class="settings-heading"><i class="fa-solid fa-key"></i><div><h3>Cambiar contraseña</h3><p>Usa 10 caracteres o más, con mayúscula, minúscula, número y símbolo.</p></div></div><div class="settings-grid"><label>Contraseña actual<input name="actual" type="password" required autocomplete="current-password"></label><label>Nueva contraseña<input name="nueva" type="password" minlength="10" required autocomplete="new-password"></label><label>Confirmar contraseña<input name="confirmacion" type="password" minlength="10" required autocomplete="new-password"></label></div><button class="secondary-action profile-submit" type="submit"><i class="fa-solid fa-lock"></i> Cambiar contraseña</button></form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE CRUD -->
+  <div class="admin-modal" id="adminModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><span id="modalEyebrow">Registro</span><h2 id="modalTitle">Nuevo registro</h2></div><button type="button" data-modal-close aria-label="Cerrar formulario" title="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="modalForm"><input type="hidden" id="modalEntity"><input type="hidden" id="modalRecordId"><div class="modal-fields" id="modalFields"></div><div id="modalMessage" class="modal-message"></div><div class="modal-actions"><button type="button" class="secondary-action" data-modal-close>Cancelar</button><button type="submit" class="primary-action" id="modalSubmit"><i class="fa-solid fa-floppy-disk"></i> Guardar</button></div></form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <script src="js/admin.js?v=14.0.0"></script>
+  <script src="js/accessibility.js?v=16.2.0"></script>
+</body>
+</html>

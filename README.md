@@ -408,4 +408,5 @@ El panel puede abrirse con el botón universal de accesibilidad, cerrarse con `E
 - La opción Cursor grande fue sustituida por Controles grandes, que amplía botones, campos, casillas y zonas de toque.
 - La reducción de movimiento también fue alineada con el estado real guardado por el menú.
 #   S i s t e m a - d e - c i t a s - m e d i c a s  
+ #   S i s t e m a - d e - c i t a s - m e d i c a s  
  
